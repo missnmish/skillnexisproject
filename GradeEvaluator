@@ -1,0 +1,22 @@
+/*Grade Evaluation Program- Take student marks and print Grade (A/B/C/Fail) using conditional logic*/
+import java.util.*;
+public class GradeEvaluator{
+  public static void main(String args[]){
+    Scanner sc= new Scanner(System.in);
+    System.out.println("Enter your marks: ");
+    int marks = sc.nextInt();
+    String grade;
+     if (marks >= 70) {
+            grade = "A";
+        } else if (marks >= 50) {
+            grade = "B";
+        } else if (marks >= 30) {
+            grade = "C";
+        } else {
+            grade = "Fail";
+        }
+
+        System.out.println("Grade is: " + grade);
+        sc.close();
+  }
+}
