@@ -1,0 +1,18 @@
+/* Demonstrate inheritance using classes Vehicle → Car.*/
+class Vehicle {
+    Vehicle() {
+        System.out.println("This is a vehicle");
+    }
+}
+
+class Car extends Vehicle {
+    Car() {
+        System.out.println("Vehicle name is Car");
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        Car c = new Car();
+    }
+}
