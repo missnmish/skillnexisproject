@@ -6,5 +6,5 @@ public class EvenOdd{
       System.out.println("Number is Even");}
     else{
       System.out.println("Number is odd");}
-      
-    
+      }
+}
