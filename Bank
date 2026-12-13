@@ -1,0 +1,45 @@
+/*Bank Management Console App (Basic Version)- Menu-driven program: Deposit, Withdraw, Check Balance - Use Scanner, Loops, and Conditional Statements */
+import java.util.*;
+public class Bank{
+  public int amount;
+  private static int balance= 0;
+  public Bank(){
+    System.out.println("Enter the operation you want to perform: " +"\n D for Deposit" + "\n W for Withdraw" +"\n C for Check Balance");
+    Scanner sc = new Scanner(System.in);
+    String operation = sc. nextLine();
+    switch(operation){
+        case "D":
+          System.out.println("Enter amount to Deposit: ");
+          amount= sc.nextInt();
+          Deposit(amount);
+          break;
+        case "W":
+          System.out.println("Enter amount to Withdraw: ");
+          amount= sc.nextInt();
+          Withdraw(amount);
+          break;
+        case "C":
+          CheckBalance();
+          break;
+        default:
+          break;
+    }
+  }
+  public void Deposit(int amount){
+        balance += amount;
+        System.out.println(" Amount Debited Current balance: " +balance);
+    }
+  public void Withdraw(int amount){
+        balance -= amount;
+        System.out.println(" Amount Withdrawn Current balance: " +balance);
+    }
+  public void CheckBalance(){
+        balance += amount;
+        System.out.println("Current balance: " +balance);
+    }
+  public static void main(String args[]){
+    while(true){
+      Bank b= new Bank();
+  }
+  }
+}
