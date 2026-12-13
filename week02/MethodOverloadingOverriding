@@ -1,0 +1,29 @@
+/* Write a program showing method overloading and overriding*/
+
+class MethodOverloadingOverriding{
+    String name = "ABC";
+     public void greeting(){
+      System.out.println("Hello");
+    }
+    public void greeting(String name){
+      System.out.println("Hello " +name);
+    }
+    public static void main(String args[]){
+        MethodOverloadingOverriding obj = new MethodOverloadingOverriding();
+        obj.greeting();
+        obj.greeting("Hina");
+        Female f= new Female();
+        f.gender();
+    }
+}
+class Gender{
+  void gender(){
+    System.out.println("Gender not known");
+  }
+}
+class Female extends Gender{
+  @Override
+  void gender(){
+    System.out.println("Gender is female");
+  }
+}
