@@ -1,0 +1,23 @@
+/*Demonstrate multiple catch blocks in Java.*/
+public class MultipleCatch {
+    public static void main(String[] args) {
+        int[] numbers = {10, 20, 30};
+
+        try {
+            int result = numbers[5] / 0; 
+            System.out.println("Result: " + result);
+
+        } catch (ArithmeticException e) {
+            System.out.println("Error: Cannot divide by zero!");
+
+        } catch (ArrayIndexOutOfBoundsException e) {
+            System.out.println("Error: Array index is out of bounds!");
+
+        } catch (Exception e) {
+            System.out.println("Error: Something else went wrong.");
+        }
+
+        System.out.println("Program continues...");
+    }
+}
+
