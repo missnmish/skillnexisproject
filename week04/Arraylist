@@ -1,0 +1,22 @@
+/*Use ArrayList to store student names and print them.*/
+import java.util.Scanner;
+import java.util.ArrayList;
+class Arraylist{
+  public static void main(String args[]){
+    Scanner sc = new Scanner(System.in);
+    ArrayList<String> students = new ArrayList<>();
+    System.out.println("Enter student names (type 'done' to finish):");
+    while(sc.hasNextLine()){
+      String name = sc.nextLine();
+      if (name.equalsIgnoreCase("done")) {
+                break;
+      }
+      students.add(name);
+    }
+    System.out.println("\nStudent names: ");
+    for(String student : students){
+      System.out.println(student);
+    }
+    sc.close();
+}
+}
