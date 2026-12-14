@@ -1,0 +1,183 @@
+/*Library Management System (OOP)- Classes: Book, Library, User- Methods: Add Book, Borrow Book, Return Book- Demonstrate inheritance, abstraction, and encapsulation*/
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+// ABSTRACTION: Abstract base class hiding internal member details
+abstract class User {
+    // ENCAPSULATION: Private fields
+    private int userId;
+    private String name;
+
+    public User(int userId, String name) {
+        this.userId = userId;
+        this.name = name;
+    }
+
+    public int getUserId() {
+        return userId;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    // Abstract method to be implemented differently by subclasses
+    public abstract int getMaxBooksAllowed();
+}
+
+// INHERITANCE: Student inherits from User
+class Student extends User {
+    public Student(int userId, String name) {
+        super(userId, name);
+    }
+
+    @Override
+    public int getMaxBooksAllowed() {
+        return 3; // Students can borrow up to 3 books
+    }
+}
+
+class Book {
+    // ENCAPSULATION: All fields are private
+    private String title;
+    private String author;
+    private boolean isIssued;
+    private LocalDate issueDate;
+    private User issuedTo;
+
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+        this.isIssued = false;
+        this.issueDate = null;
+        this.issuedTo = null;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public boolean isIssued() {
+        return isIssued;
+    }
+
+    public LocalDate getIssueDate() {
+        return issueDate;
+    }
+
+    // Controlled state changes via methods instead of public fields
+    public void issueBook(User user) {
+        this.isIssued = true;
+        this.issuedTo = user;
+        this.issueDate = LocalDate.now(); 
+    }
+
+    public void returnBook() {
+        this.isIssued = false;
+        this.issuedTo = null;
+        this.issueDate = null;
+    }
+
+    @Override
+    public String toString() {
+        if (isIssued) {
+            return title + " by " + author + " [Issued to " + issuedTo.getName() + " on " + issueDate + "]";
+        }
+        return title + " by " + author + " [Available]";
+    }
+}
+
+class Library {
+    // ENCAPSULATION: Private list of books
+    private List<Book> books = new ArrayList<>();
+
+    public void addBook(Book book) {
+        books.add(book);
+        System.out.println("Added: " + book.getTitle());
+    }
+
+    public void borrowBook(String title, User user) {
+        for (Book book : books) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                if (!book.isIssued()) {
+                    book.issueBook(user);
+                    System.out.println(user.getName() + " borrowed '" + book.getTitle() + "' on " + book.getIssueDate());
+                } else {
+                    System.out.println("Sorry, '" + title + "' is already issued.");
+                }
+                return;
+            }
+        }
+        System.out.println("Book not found.");
+    }
+
+    public void returnBook(String title) {
+        for (Book book : books) {
+            if (book.getTitle().equalsIgnoreCase(title)) {
+                if (book.isIssued()) {
+                    book.returnBook();
+                    System.out.println("Returned: '" + book.getTitle() + "'");
+                } else {
+                    System.out.println("This book was not issued.");
+                }
+                return;
+            }
+        }
+        System.out.println("Book not found.");
+    }
+
+    public void showAllBooks() {
+        System.out.println("\n--- Library Catalog ---");
+        for (Book book : books) {
+            System.out.println(book);
+        }
+    }
+}
+
+public class LibraryManagement {
+    public static void main(String[] args) {
+        Library library = new Library();
+        User student = new Student(101, "Aarav"); // Polymorphism + Inheritance
+        Scanner sc = new Scanner(System.in);
+
+        // Pre-populating sample books
+        library.addBook(new Book("Clean Code", "Robert Martin"));
+        library.addBook(new Book("Effective Java", "Joshua Bloch"));
+
+        while (true) {
+            System.out.println("\n1. Add Book  2. Borrow Book  3. Return Book  4. View Books  5. Exit");
+            System.out.print("Choose an option: ");
+            int choice = sc.nextInt();
+            sc.nextLine(); // Consume newline
+
+            switch (choice) {
+                case 1:
+                    System.out.print("Enter book title: ");
+                    String title = sc.nextLine();
+                    System.out.print("Enter author: ");
+                    String author = sc.nextLine();
+                    library.addBook(new Book(title, author));
+                    break;
+                case 2:
+                    System.out.print("Enter title to borrow: ");
+                    library.borrowBook(sc.nextLine(), student);
+                    break;
+                case 3:
+                    System.out.print("Enter title to return: ");
+                    library.returnBook(sc.nextLine());
+                    break;
+                case 4:
+                    library.showAllBooks();
+                    break;
+                case 5:
+                    System.out.println("Exiting...");
+                    sc.close();
+                    return;
+                default:
+                    System.out.println("Invalid option.");
+            }
+        }
+    }
+}
