@@ -1,0 +1,193 @@
+/*Employee Management System (Using Collections + File I/O)
+● Store employee details (ID, Name, Department, Salary)
+● Save and load data from .txt file
+● Use exception handling for invalid inputs*/
+import java.io.*;
+import java.util.*;
+
+// Custom exception for invalid employee data
+class InvalidEmployeeDataException extends Exception {
+    public InvalidEmployeeDataException(String message) {
+        super(message);
+    }
+}
+
+// Employee model class
+class Employee {
+    int id;
+    String name;
+    String department;
+    double salary;
+
+    public Employee(int id, String name, String department, double salary) {
+        this.id = id;
+        this.name = name;
+        this.department = department;
+        this.salary = salary;
+    }
+
+    // Format for saving to .txt file (comma-separated)
+    public String toFileString() {
+        return id + "," + name + "," + department + "," + salary;
+    }
+
+    @Override
+    public String toString() {
+        return "ID: " + id + " | Name: " + name + " | Dept: " + department + " | Salary: " + salary;
+    }
+}
+
+public class EmployeeManagement {
+    static final String FILE_NAME = "employees.txt";
+    static ArrayList<Employee> employeeList = new ArrayList<>();
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        loadFromFile(); // Load existing records at startup
+
+        while (true) {
+            System.out.println("\n--- Employee Management System ---");
+            System.out.println("1. Add Employee");
+            System.out.println("2. View All Employees");
+            System.out.println("3. Search Employee by ID");
+            System.out.println("4. Save & Exit");
+            System.out.print("Enter your choice: ");
+
+            try {
+                int choice = Integer.parseInt(scanner.nextLine());
+
+                switch (choice) {
+                    case 1:
+                        addEmployee(scanner);
+                        break;
+                    case 2:
+                        viewEmployees();
+                        break;
+                    case 3:
+                        searchEmployee(scanner);
+                        break;
+                    case 4:
+                        saveToFile();
+                        System.out.println("Exiting program...");
+                        scanner.close();
+                        return;
+                    default:
+                        System.out.println("Invalid choice! Please select 1-4.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Error: Please enter a valid numeric choice.");
+            }
+        }
+    }
+
+    // 1. Add Employee with Input Validation
+    static void addEmployee(Scanner scanner) {
+        try {
+            System.out.print("Enter Employee ID: ");
+            int id = Integer.parseInt(scanner.nextLine());
+            if (id <= 0) {
+                throw new InvalidEmployeeDataException("ID must be a positive number.");
+            }
+
+            // Check for duplicate ID
+            for (Employee emp : employeeList) {
+                if (emp.id == id) {
+                    throw new InvalidEmployeeDataException("Employee ID " + id + " already exists.");
+                }
+            }
+
+            System.out.print("Enter Name: ");
+            String name = scanner.nextLine().trim();
+            if (name.isEmpty()) {
+                throw new InvalidEmployeeDataException("Name cannot be empty.");
+            }
+
+            System.out.print("Enter Department: ");
+            String dept = scanner.nextLine().trim();
+            if (dept.isEmpty()) {
+                throw new InvalidEmployeeDataException("Department cannot be empty.");
+            }
+
+            System.out.print("Enter Salary: ");
+            double salary = Double.parseDouble(scanner.nextLine());
+            if (salary < 0) {
+                throw new InvalidEmployeeDataException("Salary cannot be negative.");
+            }
+
+            employeeList.add(new Employee(id, name, dept, salary));
+            saveToFile(); // Save immediately after adding
+            System.out.println("Employee added and saved successfully!");
+
+        } catch (NumberFormatException e) {
+            System.out.println("Input Error: ID and Salary must be valid numbers.");
+        } catch (InvalidEmployeeDataException e) {
+            System.out.println("Validation Error: " + e.getMessage());
+        }
+    }
+
+    // 2. View All Employees
+    static void viewEmployees() {
+        if (employeeList.isEmpty()) {
+            System.out.println("No employee records found.");
+            return;
+        }
+        System.out.println("\n--- Employee List ---");
+        for (Employee emp : employeeList) {
+            System.out.println(emp);
+        }
+    }
+
+    // 3. Search Employee by ID
+    static void searchEmployee(Scanner scanner) {
+        try {
+            System.out.print("Enter Employee ID to search: ");
+            int searchId = Integer.parseInt(scanner.nextLine());
+
+            for (Employee emp : employeeList) {
+                if (emp.id == searchId) {
+                    System.out.println("Found: " + emp);
+                    return;
+                }
+            }
+            System.out.println("Employee with ID " + searchId + " not found.");
+        } catch (NumberFormatException e) {
+            System.out.println("Input Error: Please enter a valid numeric ID.");
+        }
+    }
+
+    // 4. Save ArrayList to employees.txt
+    static void saveToFile() {
+        try (FileWriter writer = new FileWriter(FILE_NAME)) {
+            for (Employee emp : employeeList) {
+                writer.write(emp.toFileString() + "\n");
+            }
+        } catch (IOException e) {
+            System.out.println("File Error: Could not save data - " + e.getMessage());
+        }
+    }
+
+    // 5. Load data from employees.txt into ArrayList
+    static void loadFromFile() {
+        File file = new File(FILE_NAME);
+        if (!file.exists()) {
+            return; // First run, no file created yet
+        }
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (parts.length == 4) {
+                    int id = Integer.parseInt(parts[0]);
+                    String name = parts[1];
+                    String dept = parts[2];
+                    double salary = Double.parseDouble(parts[3]);
+                    employeeList.add(new Employee(id, name, dept, salary));
+                }
+            }
+            System.out.println("Loaded " + employeeList.size() + " existing record(s) from " + FILE_NAME);
+        } catch (IOException | NumberFormatException e) {
+            System.out.println("File Error: Could not load existing data - " + e.getMessage());
+        }
+    }
+}
