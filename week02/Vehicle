@@ -1,0 +1,26 @@
+/*Vehicle Inheritance Example- Base class: Vehicle → Subclasses: Car, Bike (override methods)*/
+class Main{
+  public static void main(String args[]){
+    Car c = new Car();
+    c.details();
+    Bike b = new Bike();
+    b.details();
+  }
+}
+class Vehicle{
+  void details(){
+    System.out.println("This is Vehicle");
+  }
+}
+class Car extends Vehicle{
+  @Override
+  void details(){
+    System.out.println("This vehicle is Car");
+  }
+}
+class Bike extends Vehicle{
+  @Override
+  void details(){
+    System.out.println("This vehicle is a bike");
+  }
+}
