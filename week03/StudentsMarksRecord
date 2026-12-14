@@ -1,0 +1,24 @@
+/* Store data in an ArrayList and calculate highest & lowest marks*/
+import java.util.ArrayList;
+import java.util.Collections;
+
+public class StudentsMarksRecord {
+    public static void main(String[] args) {
+        // 1. Create an ArrayList and store marks
+        ArrayList<Integer> marks = new ArrayList<>();
+        marks.add(78);
+        marks.add(92);
+        marks.add(64);
+        marks.add(85);
+        marks.add(99);
+
+        // 2. Calculate highest and lowest marks
+        int highest = Collections.max(marks);
+        int lowest = Collections.min(marks);
+
+        // 3. Display results
+        System.out.println("All Marks: " + marks);
+        System.out.println("Highest Mark: " + highest);
+        System.out.println("Lowest Mark: " + lowest);
+    }
+}
