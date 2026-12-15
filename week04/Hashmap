@@ -1,0 +1,33 @@
+import java.util.HashMap;
+import java.util.Map; 
+import java.util.Scanner;
+
+public class Hashmap { 
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        HashMap<Integer, String> students = new HashMap<>();
+
+        System.out.println("Enter the number of students: ");
+        int no_of_student = sc.nextInt();
+
+        while (no_of_student > 0) {
+            System.out.println("Enter the Roll Number: ");
+            int roll_no = sc.nextInt();
+            sc.nextLine();
+
+            System.out.println("Enter the Student Name: ");
+            String student_name = sc.nextLine();
+
+            students.put(roll_no, student_name);
+            no_of_student--;
+        }
+
+        for (Map.Entry<Integer, String> entry : students.entrySet()) {
+            System.out.println("Student Roll no.: " + entry.getKey() + " -> Name: " + entry.getValue());
+        }
+
+        sc.close();
+    }
+}
+
+}
