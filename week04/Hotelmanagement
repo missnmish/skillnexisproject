@@ -1,0 +1,145 @@
+/*Hotel Booking Management System Add/Cancel bookings, calculate total cost, store data using ArrayList or DB which option is easiest*/
+import java.util.ArrayList;
+import java.util.Scanner;
+
+// 1. OOP Model Class for a Booking
+class Booking {
+    private int bookingId;
+    private String guestName;
+    private String roomType;
+    private int nights;
+    private double totalCost;
+
+    public Booking(int bookingId, String guestName, String roomType, int nights, double ratePerNight) {
+        this.bookingId = bookingId;
+        this.guestName = guestName;
+        this.roomType = roomType;
+        this.nights = nights;
+        this.totalCost = nights * ratePerNight; // Automatically calculate total cost
+    }
+
+    public int getBookingId() {
+        return bookingId;
+    }
+
+    @Override
+    public String toString() {
+        return String.format("Booking ID: %-4d | Guest: %-15s | Room: %-8s | Nights: %-2d | Total: ₹%.2f",
+                bookingId, guestName, roomType, nights, totalCost);
+    }
+}
+
+// 2. Main Hotel Booking System
+public class Hotelmanagement {
+    private static ArrayList<Booking> bookings = new ArrayList<>();
+    private static Scanner sc = new Scanner(System.in);
+    private static int nextBookingId = 101; // Auto-incrementing ID
+
+    public static void main(String[] args) {
+        while (true) {
+            System.out.println("\n=== Hotel Booking Management System ===");
+            System.out.println("1. Add Booking");
+            System.out.println("2. View All Bookings");
+            System.out.println("3. Cancel Booking");
+            System.out.println("4. Exit");
+            System.out.print("Choose an option: ");
+
+            int choice;
+            try {
+                choice = Integer.parseInt(sc.nextLine());
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input! Enter a number from 1 to 4.");
+                continue;
+            }
+
+            switch (choice) {
+                case 1 -> addBooking();
+                case 2 -> viewBookings();
+                case 3 -> cancelBooking();
+                case 4 -> {
+                    System.out.println("Exiting... Thank you!");
+                    sc.close();
+                    return;
+                }
+                default -> System.out.println("Invalid choice! Try again.");
+            }
+        }
+    }
+
+    // Add a new booking and calculate total cost
+    private static void addBooking() {
+        System.out.print("Enter Guest Name: ");
+        String guestName = sc.nextLine();
+
+        System.out.println("Select Room Type:");
+        System.out.println("  1. Standard (₹1,500 / night)");
+        System.out.println("  2. Deluxe   (₹2,500 / night)");
+        System.out.println("  3. Suite    (₹4,000 / night)");
+        System.out.print("Choice (1-3): ");
+
+        String roomType;
+        double rate;
+        try {
+            int roomChoice = Integer.parseInt(sc.nextLine());
+            switch (roomChoice) {
+                case 1 -> { roomType = "Standard"; rate = 1500.0; }
+                case 2 -> { roomType = "Deluxe"; rate = 2500.0; }
+                case 3 -> { roomType = "Suite"; rate = 4000.0; }
+                default -> {
+                    System.out.println("Invalid room selection!");
+                    return;
+                }
+            }
+
+            System.out.print("Enter Number of Nights: ");
+            int nights = Integer.parseInt(sc.nextLine());
+            if (nights <= 0) {
+                System.out.println("Number of nights must be at least 1.");
+                return;
+            }
+
+            Booking newBooking = new Booking(nextBookingId++, guestName, roomType, nights, rate);
+            bookings.add(newBooking);
+
+            System.out.println("\nBooking Confirmed!");
+            System.out.println(newBooking);
+
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid number entered! Booking failed.");
+        }
+    }
+
+    // Display all active bookings
+    private static void viewBookings() {
+        if (bookings.isEmpty()) {
+            System.out.println("No active bookings found.");
+            return;
+        }
+        System.out.println("\n--- Active Hotel Bookings ---");
+        for (Booking b : bookings) {
+            System.out.println(b);
+        }
+    }
+
+    // Cancel a booking by ID
+    private static void cancelBooking() {
+        if (bookings.isEmpty()) {
+            System.out.println("No bookings to cancel.");
+            return;
+        }
+
+        System.out.print("Enter Booking ID to cancel: ");
+        try {
+            int id = Integer.parseInt(sc.nextLine());
+            boolean removed = bookings.removeIf(b -> b.getBookingId() == id);
+
+            if (removed) {
+                System.out.println("Booking ID " + id + " has been cancelled.");
+            } else {
+                System.out.println("Booking ID not found.");
+            }
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid ID! Please enter a numeric Booking ID.");
+        }
+    }
+}
