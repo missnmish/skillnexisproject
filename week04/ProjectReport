@@ -1,0 +1,43 @@
+
+Project Report: Hotel Booking Management System
+
+
+1. Project Overview
+
+The Hotel Booking Management System is a console-based Java application designed to automate basic hotel reservation tasks. Built using Object-Oriented Programming (OOP) principles and the Java Collections Framework (ArrayList), the system allows staff to create new room bookings, automatically calculate stay costs, view active reservations, and cancel bookings using unique booking IDs.
+
+2. System Architecture & Data Model
+
+The application follows a modular, two-class structure to separate data representation from user interaction and control flow:
+• Booking Class (Model): Encapsulates all attributes of a single reservation (bookingId, guestName, roomType, nights, and totalCost) using private access modifiers.
+	• Automated Cost Calculation: Inside the Booking constructor, the total cost is computed immediately upon object creation using the formula:
+\(\text{Total\ Cost}=\text{Number\ of\ Nights}\times \text{Rate\ per\ Night}\)
+	• Formatted Output: Overrides the toString() method to present booking records in an aligned, tabular console format.
+• Main Class (Controller & UI): Manages the interactive menu loop, handles user input via Scanner, and stores active Booking objects dynamically in a static ArrayList<Booking>.
+
+3. Core Functional Logic
+
+1. Menu-Driven Control Loop:
+	• Runs inside an infinite while (true) loop displaying four options: Add Booking, View All Bookings, Cancel Booking, and Exit.
+	• User selections are routed through a switch expression, terminating cleanly when the user selects Exit (return).
+2. Add Booking & ID Generation:
+	• Collects the guest's name, room tier (Standard at ₹1,500/night, Deluxe at ₹2,500/night, or Suite at ₹4,000/night), and duration of stay.
+	• Assigns a unique, sequential ID using an auto-incrementing counter (nextBookingId, starting at 101), eliminating duplicate ID conflicts.
+	• Instantiates a Booking object and appends it to the bookings ArrayList.
+3. View Active Bookings:
+	• Checks if bookings.isEmpty() to handle empty states gracefully.
+	• Iterates over the ArrayList using an enhanced for-each loop to print every active reservation.
+4. Cancel Booking:
+	• Prompts the user for a target bookingId.
+	• Uses bookings.removeIf(b -> b.getBookingId() == id) to locate and remove the matching record in a single pass while avoiding ConcurrentModificationException.
+
+4. Input Validation & Error Handling
+
+• Buffer Management: All inputs are read as strings via sc.nextLine() and parsed using Integer.parseInt(), preventing leftover newline (\n) bugs common when mixing nextInt() and nextLine().
+• Exception Handling: Numeric parsing is wrapped in try-catch (NumberFormatException e) blocks so non-numeric inputs display friendly error messages instead of crashing the program.
+• Logical Validation: Ensures room choices stay within 1–3 and stay duration is at least 1 night before confirming a booking.
+
+5. Limitations & Future Scope
+
+• In-Memory Storage: Because data is stored in an ArrayList, records exist only during runtime and reset when the program closes.
+• Future Enhancements: Persistence can be added using File I/O (BufferedWriter/BufferedReader) or a MySQL database via JDBC, alongside room inventory caps and tax/discount calculations.
